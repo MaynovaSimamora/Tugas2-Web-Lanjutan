@@ -1,18 +1,30 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 
-# Schema dasar
+# --- Schemas untuk Item (Tugas Lama) ---
 class ItemBase(BaseModel):
     name: str
     description: Optional[str] = None
 
-# Schema untuk membuat item baru
 class ItemCreate(ItemBase):
     pass
 
-# Schema untuk response (output) yang divalidasi 
 class ItemResponse(ItemBase):
     id: int
+    model_config = ConfigDict(from_attributes=True) # Perbaikan warning Pydantic V2
 
-    class Config:
-        from_attributes = True 
+# --- Schemas untuk User (Tugas Baru) ---
+class UserCreate(BaseModel):
+    username: str
+    password: str
+    role: str = "user"
+
+class UserResponse(BaseModel):
+    id: int
+    username: str
+    role: str
+    model_config = ConfigDict(from_attributes=True)
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
